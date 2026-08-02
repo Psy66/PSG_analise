@@ -207,7 +207,9 @@ class StatsTab(BaseTab):
                         groups.append(vals.values)
                         labels.append(name)
                 if groups:
-                    ax3.boxplot(groups, labels=labels, patch_artist=True)
+                    ax3.boxplot(groups, patch_artist=True)
+                    if labels and len(labels) == len(groups):
+                        ax3.set_xticklabels(labels)
                     ax3.set_title(f'Распределение {rus_name} по группам тяжести ОАС')
                     ax3.set_ylabel(rus_name)
                     ax3.tick_params(axis='x', rotation=45)
