@@ -100,7 +100,7 @@ EVENT_DURATION = 10.0            # секунд, длительность event-
 STANDARD_CHANNELS = ['F3', 'C3', 'O1', 'F4', 'C4', 'O2']  # искомые стандартные отведения
 
 # ========== API ====================
-DEFAULT_API_URL = "https://med.smed96.synology.me/psgapp/api/"
+DEFAULT_API_URL = "https://medllm.ru/psgapp/api/"
 DEFAULT_TOKEN = ""
 TIMEOUT = 90   # таймаут для обычных запросов (сек)
 MAX_RETRIES = 3
