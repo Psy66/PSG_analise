@@ -304,7 +304,8 @@ class LoadDataTab(BaseTab):
                     if pid:
                         patient_info[pid] = {
                             'birth_date': p.get('birth_date'),
-                            'gender': p.get('gender')
+                            'gender': p.get('gender'),
+                            'age': p.get('age')
                         }
                 self.log(f"Загружено {len(patient_info)} пациентов.")
                 self.set_progress(40)
@@ -335,14 +336,22 @@ class LoadDataTab(BaseTab):
 
                     birth_date = pat.get('birth_date')
                     study_date = study.get('study_date')
-                    age = None
-                    if birth_date and study_date:
+                    # API отдаёт age_at_study (есть для всех токенов)
+                    age = study.get('age_at_study')
+                    if age is None and birth_date and study_date:
                         try:
                             birth = datetime.strptime(birth_date, '%Y-%m-%d')
                             study_dt = datetime.strptime(study_date, '%Y-%m-%d')
                             age = study_dt.year - birth.year - ((study_dt.month, study_dt.day) < (birth.month, birth.day))
                         except:
                             pass
+                    if age is None and pat.get('age') and study_date:
+                        # технический токен: birth_date скрыта, есть age на сегодняшнюю дату
+                        try:
+                            study_dt = datetime.strptime(study_date, '%Y-%m-%d')
+                            age = int(pat['age']) - (datetime.now().year - study_dt.year)
+                        except Exception:
+                            age = None
 
                     record = {
                         'study_id': study.get('study_id'),
