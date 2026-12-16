@@ -92,7 +92,7 @@ pip install -r requirements.txt
 Основные библиотеки: `numpy`, `pandas`, `scipy`, `statsmodels`, `scikit-learn`, `matplotlib`, `seaborn`, `mne`, `nolds`, `antropy`, `requests`, `rpy2` (опционально), `tkinter` (встроен).
 
 ### Настройка
-1. Убедитесь, что сервер БД запущен и API-сервер (FastAPI/Flask) принимает запросы по адресу `https://med.smed96.synology.me/psgapp/api/`.
+1. Убедитесь, что сервер БД запущен и API-сервер (FastAPI/Flask) принимает запросы по адресу `https://medllm.ru/psgapp/api/`.
 2. Получите API-токен у администратора системы.
 3. При первом запуске введите адрес API и токен во вкладке **«Загрузка и фильтры»**.
 4. При необходимости измените пути и параметры в `core/config.py` (директории для кэша, диапазоны фильтрации и пр.).
